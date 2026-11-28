@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FilesetResolver, PoseLandmarker } from "@mediapipe/tasks-vision";
+import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 
 /*
   MaeLove virtual try-on.
@@ -23,8 +23,9 @@ let landmarkerPromise: Promise<PoseLandmarker> | null = null;
 function getLandmarker(): Promise<PoseLandmarker> {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
-      const vision = await FilesetResolver.forVisionTasks(WASM_URL);
-      return PoseLandmarker.createFromOptions(vision, {
+      const mp = await import("@mediapipe/tasks-vision");
+      const vision = await mp.FilesetResolver.forVisionTasks(WASM_URL);
+      return mp.PoseLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: MODEL_URL },
         runningMode: "IMAGE",
         numPoses: 1,

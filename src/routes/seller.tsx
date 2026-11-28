@@ -1,3 +1,5 @@
+import { ThriftBatchesTab, ThriftLivesTab } from "@/components/thrift-seller";
+import { Radio } from "lucide-react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -30,7 +32,7 @@ export const Route = createFileRoute("/seller")({ component: SellerDash });
 
 
 
-type Tab = "inventory" | "orders" | "returns" | "coupons" | "earnings";
+type Tab = "inventory" | "orders" | "returns" | "coupons" | "earnings" | "batches" | "lives";
 
 
 
@@ -195,6 +197,7 @@ function SellerDash() {
           <TabBtn active={tab === "coupons"} onClick={() => setTab("coupons")} icon={<Tag className="h-4 w-4" />} label="Coupons" />
          
           <TabBtn active={tab === "earnings"} onClick={() => setTab("earnings")} icon={<Wallet className="h-4 w-4" />} label="Earnings" />
+{(boutique as unknown as { seller_type?: string }).seller_type === "thrift" && (<><TabBtn active={tab === "batches"} onClick={() => setTab("batches")} icon={<Boxes className="h-4 w-4" />} label="Batches" /><TabBtn active={tab === "lives"} onClick={() => setTab("lives")} icon={<Radio className="h-4 w-4" />} label="Lives" /></>)}
 
         </div>
 
@@ -223,6 +226,8 @@ function SellerDash() {
         {tab === "coupons" && <CouponsTab userId={user.id} />}
 
         {tab === "earnings" && <SellerEarningsCard boutiqueId={boutique.id} />}
+{tab === "batches" && <ThriftBatchesTab boutiqueId={boutique.id} userId={user.id} />}
+{tab === "lives" && <ThriftLivesTab boutiqueId={boutique.id} userId={user.id} />}
 
       </div>
 
@@ -1385,6 +1390,7 @@ function CouponForm({ userId, onSaved }: { userId: string; onSaved: () => void }
 
 
 function CreateBoutique({ userId, onCreated }: { userId: string; onCreated: () => void }) {
+  const [sellerType, setSellerType] = useState<"retail" | "thrift">("retail");
 
   const [name, setName] = useState("");
 
@@ -1410,7 +1416,7 @@ function CreateBoutique({ userId, onCreated }: { userId: string; onCreated: () =
 
       const slug = slugify(name) + "-" + Math.random().toString(36).slice(2, 6);
 
-      const { error } = await supabase.from("boutiques").insert({ owner_id: userId, name, tagline, country, city, slug });
+      const { error } = await supabase.from("boutiques").insert({ owner_id: userId, name, tagline, country, city, slug, seller_type: sellerType } as never);
 
       if (error) throw error;
 
@@ -1443,6 +1449,14 @@ function CreateBoutique({ userId, onCreated }: { userId: string; onCreated: () =
           <Store className="h-8 w-8 text-primary" />
 
           <h1 className="mt-3 font-display text-3xl font-semibold">Open your boutique</h1>
+<div className="mt-4 grid grid-cols-2 gap-3">
+  {([["retail", "Retail boutique", "New items you restock"], ["thrift", "Thrift seller", "One-of-one pieces, batches and live selling"]] as const).map(([v, t, d]) => (
+    <button type="button" key={v} onClick={() => setSellerType(v)} className={`press rounded-3xl p-4 text-left ${sellerType === v ? "glass-cherry" : "glass"}`}>
+      <div className="text-[14px] font-black">{t}</div>
+      <div className="mt-1 text-[11px] opacity-80">{d}</div>
+    </button>
+  ))}
+</div>
 
           <p className="text-sm text-muted-foreground mt-1">Tell us about your brand. You can polish everything later.</p>
 

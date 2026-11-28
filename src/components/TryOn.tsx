@@ -314,8 +314,13 @@ function TryOnModal({
       streamRef.current = stream;
       setPhase("camera");
       getLandmarker().catch(() => {}); // start loading the scanner now
-    } catch {
-      fail("We couldn't open your camera. Allow camera access in your browser settings and try again.");
+    } catch (e) {
+      const name = e instanceof Error ? e.name : "";
+      if (!navigator.mediaDevices) fail("The camera only works on a secure (https) page. Open the live MaeLove website instead of a local address.");
+      else if (name === "NotAllowedError" || name === "SecurityError") fail("Camera access is blocked. Tap the lock icon next to the web address, allow Camera for this site, then try again. If MaeLove is open inside Instagram, WhatsApp or another app, open it in Chrome or Safari instead.");
+      else if (name === "NotFoundError") fail("No camera was found on this device.");
+      else if (name === "NotReadableError") fail("Another app is using your camera. Close it and try again.");
+      else fail("We couldn't open your camera (" + (name || "unknown error") + ").");
     }
   };
 

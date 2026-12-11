@@ -350,7 +350,7 @@ export function ThriftLivesTab({ boutiqueId, userId }: { boutiqueId: string; use
               <Chip tone={s.status === "live" ? "live" : "muted"}>{s.status === "live" ? "Live now" : s.status[0].toUpperCase() + s.status.slice(1)}</Chip>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button className={ghostBtn} disabled title="The in-app video room is the next thing we build">Go live (coming next)</button>
+              {(s.status === "scheduled" || s.status === "live") && <a className={ghostBtn} href={`/live/${s.id}`}>{s.status === "live" ? "Return to live" : "Go live"}</a>}
               {s.status === "scheduled" && <button className={ghostBtn} onClick={() => setStatus(s, "cancelled")}>Cancel</button>}
               <button className={ghostBtn} onClick={() => remove(s)}>Delete</button>
             </div>

@@ -1,3 +1,4 @@
+import { ThriftDiscover } from "@/components/thrift-discover";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -151,6 +152,7 @@ function Thrifting() {
         </div>
       </div>
 
+      <ThriftDiscover />
       <div className="px-5 pt-4">
         <SearchBar value={term} onChange={setTerm} placeholder="Search thrifted pieces" />
       </div>

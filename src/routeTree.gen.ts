@@ -49,6 +49,7 @@ import { Route as AuthOnboardingRouteImport } from './routes/auth.onboarding'
 import { Route as AuthResetRouteImport } from './routes/auth.reset'
 import { Route as AuthSignupRouteImport } from './routes/auth.signup'
 import { Route as AuthVerifyRouteImport } from './routes/auth.verify'
+import { Route as LiveIdRouteImport } from './routes/live.$id'
 import { Route as LookbookIdRouteImport } from './routes/lookbook.$id'
 import { Route as OrderQrIdRouteImport } from './routes/order-qr.$id'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
@@ -258,6 +259,11 @@ const AuthVerifyRoute = AuthVerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => AuthRoute,
 } as any)
+const LiveIdRoute = LiveIdRouteImport.update({
+  id: '/live/$id',
+  path: '/live/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LookbookIdRoute = LookbookIdRouteImport.update({
   id: '/lookbook/$id',
   path: '/lookbook/$id',
@@ -330,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/auth/reset': typeof AuthResetRoute
   '/auth/signup': typeof AuthSignupRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/live/$id': typeof LiveIdRoute
   '/lookbook/$id': typeof LookbookIdRoute
   '/order-qr/$id': typeof OrderQrIdRoute
   '/product/$id': typeof ProductIdRoute
@@ -377,6 +384,7 @@ export interface FileRoutesByTo {
   '/auth/reset': typeof AuthResetRoute
   '/auth/signup': typeof AuthSignupRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/live/$id': typeof LiveIdRoute
   '/lookbook/$id': typeof LookbookIdRoute
   '/order-qr/$id': typeof OrderQrIdRoute
   '/product/$id': typeof ProductIdRoute
@@ -426,6 +434,7 @@ export interface FileRoutesById {
   '/auth/reset': typeof AuthResetRoute
   '/auth/signup': typeof AuthSignupRoute
   '/auth/verify': typeof AuthVerifyRoute
+  '/live/$id': typeof LiveIdRoute
   '/lookbook/$id': typeof LookbookIdRoute
   '/order-qr/$id': typeof OrderQrIdRoute
   '/product/$id': typeof ProductIdRoute
@@ -476,6 +485,7 @@ export interface FileRouteTypes {
     | '/auth/reset'
     | '/auth/signup'
     | '/auth/verify'
+    | '/live/$id'
     | '/lookbook/$id'
     | '/order-qr/$id'
     | '/product/$id'
@@ -523,6 +533,7 @@ export interface FileRouteTypes {
     | '/auth/reset'
     | '/auth/signup'
     | '/auth/verify'
+    | '/live/$id'
     | '/lookbook/$id'
     | '/order-qr/$id'
     | '/product/$id'
@@ -571,6 +582,7 @@ export interface FileRouteTypes {
     | '/auth/reset'
     | '/auth/signup'
     | '/auth/verify'
+    | '/live/$id'
     | '/lookbook/$id'
     | '/order-qr/$id'
     | '/product/$id'
@@ -613,6 +625,7 @@ export interface RootRouteChildren {
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  LiveIdRoute: typeof LiveIdRoute
   LookbookIdRoute: typeof LookbookIdRoute
   OrderQrIdRoute: typeof OrderQrIdRoute
   ProductIdRoute: typeof ProductIdRoute
@@ -903,6 +916,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVerifyRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/live/$id': {
+      id: '/live/$id'
+      path: '/live/$id'
+      fullPath: '/live/$id'
+      preLoaderRoute: typeof LiveIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lookbook/$id': {
       id: '/lookbook/$id'
       path: '/lookbook/$id'
@@ -1006,6 +1026,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AdminLoginRoute: AdminLoginRoute,
+  LiveIdRoute: LiveIdRoute,
   LookbookIdRoute: LookbookIdRoute,
   OrderQrIdRoute: OrderQrIdRoute,
   ProductIdRoute: ProductIdRoute,

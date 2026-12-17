@@ -121,4 +121,4 @@ from earned e
 full join paid p on p.boutique_id = e.boutique_id;
 
 revoke all on public.boutique_balances from anon;
-grant select on public.boutique_balances to authenticated;
+grant select on public.boutique_balances to authenticated;;
